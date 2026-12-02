@@ -202,3 +202,24 @@ const newHeat = Math.max(0, average - cooling);
 We are subtracting `cooling` from `average`. The reason why we used `.max()` is because we don't want to use any negative values. Everytime you run this code, we get new heat values as the heat propagates upwards.
 
 # Defining colour palette
+Now that we have our heat values setup, its time to paint the fire. We will also see why we choose the numbers `0` to `255` to represent the heat values. But first, what are all the colour in a fire? Think about it before proceeding. A fire contain colours like *red, orange, yellow, white and black*. Now try to visualise the fire by putting these colours into picture. Where do you see what colours?
+
+You might see bright white at the bottom of the fire, yellow at the top of white, covering most of the middle parts, red colour on top of yellow and the edges of yellow and finally black because there is no heat. This is a correct visualisation. One thing to notice here is, at the bottom very *white* colour and at the top we have *red* colour. The rest of the colours are in the middle. This tells us that, fire is brighter when its closer to the heat source (because the intensity is too high) and *black* when there is no fire.
+
+## Representing colours
+We know the colours involved in a fire. But how do we represent the colours? All we have right now are the heat values and we have to turn those heat values into colours before we can paint our fire.
+
+The first thing that comes to my mind is representing the colours as **RGB** values. Why **RGB**? you may ask. Because RGB can represent any colour we want, its the gold standard. This is how you represent an RGB value: `(R, G, B)`. You have three components, Red, Green and Blue. The values of each components range from `0` to `255`. Here is how you represent colours we are interested in RGB.
+
+* Black = `(0, 0, 0)`
+* Red = `(255, 0, 0)`
+* Yellow = `(255, 255, 0)`
+* White = `(255, 255, 255)`
+
+For example, lets take a random heat value, `100`. How can we calculate the equivalent RGB value for this? Suppose we decide that:
+* Heat 0 corresponds to black.
+* Heat 85 corresponds to red.
+* Heat 170 corresponds to yellow.
+* Heat 255 corresponds to white.
+
+What should happen when the heat value is `100`? It should produce a colour somewhere between black and red.
