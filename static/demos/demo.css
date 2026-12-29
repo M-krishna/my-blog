@@ -1,0 +1,138 @@
+/* Shared styles for the small interactive demos inside posts.
+   Colours come from the theme, so light and dark mode both work. */
+.prose .demo {
+  margin: 1.5em 0 2em;
+  padding: 16px;
+  border: 1px solid var(--text-decoration-color);
+  border-top: 3px solid var(--primary-color);
+  font-size: 0.9em;
+  line-height: 1.5;
+}
+.prose .demo [hidden] { display: none; }
+.prose .demo p { margin: 0; line-height: inherit; }
+.prose .demo .demo-note { margin-bottom: 16px; color: var(--text-pale-color); }
+.prose .demo .demo-label { font-weight: 600; }
+.prose .demo .demo-fields {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 12px;
+}
+.prose .demo .demo-fields label { font-weight: 600; }
+.prose .demo .demo-fields input {
+  display: block;
+  width: 100%;
+  margin: 4px 0 0;
+  padding: 8px 10px;
+  border: 1px solid var(--text-pale-color);
+  border-radius: 0;
+  background: var(--bg-color);
+  color: var(--text-color);
+  font: 16px var(--code-font);
+}
+.prose .demo .demo-modes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 20px;
+  margin: 16px 0;
+  padding: 0;
+  border: 0;
+}
+.prose .demo .demo-modes legend { padding: 0; font-weight: 600; }
+.prose .demo .demo-modes label {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 0;
+  cursor: pointer;
+}
+.prose .demo .demo-modes input { margin: 0; accent-color: var(--primary-color); }
+.prose .demo .demo-scroll { overflow-x: auto; }
+.prose .demo .demo-table {
+  width: 100%;
+  margin: 6px 0 8px;
+  border: 0;
+  border-collapse: collapse;
+  font-family: var(--code-font);
+  font-size: 0.95em;
+}
+.prose .demo .demo-table th,
+.prose .demo .demo-table td {
+  padding: 6px 12px 6px 0;
+  border: 0;
+  border-bottom: 1px solid var(--text-decoration-color);
+  background: none;
+  text-align: left;
+  white-space: nowrap;
+}
+.prose .demo .demo-status { min-height: 1.5em; }
+.prose .demo .demo-buttons { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+.prose .demo button {
+  margin: 0;
+  padding: 7px 12px;
+  border: 1px solid var(--primary-color);
+  border-radius: 0;
+  background: var(--primary-decoration-color);
+  color: var(--text-color);
+  font: inherit;
+  cursor: pointer;
+}
+.prose .demo button:hover { background: var(--primary-pale-color); }
+.prose .demo button:focus-visible,
+.prose .demo input:focus-visible,
+.prose .demo .demo-log:focus-visible {
+  outline: 3px solid var(--primary-color);
+  outline-offset: 1px;
+}
+.prose .demo .demo-result:not(:empty) {
+  margin-top: 12px;
+  padding: 10px 12px;
+  background: var(--primary-decoration-color);
+}
+.prose .demo .demo-result p + p { margin-top: 6px; }
+.prose .demo .demo-panels {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+  gap: 12px;
+}
+.prose .demo .demo-panel { padding: 12px; border: 1px solid var(--text-decoration-color); }
+.prose .demo .demo-value {
+  min-height: 3em;
+  margin-top: 6px;
+  font-family: var(--code-font);
+  font-size: 0.9em;
+  overflow-wrap: anywhere;
+}
+.prose .demo .demo-log-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 16px;
+}
+.prose .demo .demo-log {
+  height: 240px;
+  margin-top: 8px;
+  padding: 10px 12px;
+  overflow-y: auto;
+  background: var(--primary-decoration-color);
+}
+.prose .demo .demo-entry + .demo-entry {
+  margin-top: 10px;
+  padding-top: 10px;
+  border-top: 1px solid var(--text-decoration-color);
+}
+.prose .demo .demo-wire { font-family: var(--code-font); font-size: 0.9em; overflow-wrap: anywhere; }
+.prose .demo .good { color: var(--callout-tip-color); font-weight: 600; }
+.prose .demo .bad { color: var(--callout-caution-color); font-weight: 600; }
+.prose .demo .demo-table th:last-child,
+.prose .demo .demo-table td:last-child { padding-right: 0; }
+
+/* On phones the panels stack, so keep the log in view while tapping the buttons. */
+@media (max-width: 640px) {
+  .prose .demo .demo-log {
+    position: sticky;
+    bottom: 0;
+    height: 150px;
+    border-top: 2px solid var(--primary-color);
+    background: linear-gradient(var(--primary-decoration-color), var(--primary-decoration-color)), var(--bg-color);
+  }
+}

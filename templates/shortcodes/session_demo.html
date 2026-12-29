@@ -1,0 +1,35 @@
+<link rel="stylesheet" href="{{ get_url(path='demos/demo.css', cachebust=true) }}">
+<div class="demo" id="session-demo" role="group" aria-label="Session demo">
+<noscript>This demo needs JavaScript.</noscript>
+<div data-body hidden>
+<p class="demo-note">The server and the cookies here are pretend, so you can't break anything.</p>
+<div class="demo-panels">
+<div class="demo-panel" role="group" aria-label="Alice's browser">
+<div class="demo-label">Alice's browser</div>
+<div class="demo-value" data-alice></div>
+<div class="demo-buttons">
+<button type="button" data-do="login">Log in</button>
+<button type="button" data-do="photos">Open photos</button>
+<button type="button" data-do="delete">Delete cookie</button>
+<button type="button" data-do="logout">Log out</button>
+<button type="button" data-do="logoutAll">Log out everywhere</button>
+</div>
+</div>
+<div class="demo-panel" role="group" aria-label="Server">
+<div class="demo-label">Server's session list</div>
+<div class="demo-value" data-server></div>
+</div>
+<div class="demo-panel" role="group" aria-label="Attacker">
+<div class="demo-label">Attacker</div>
+<div class="demo-value" data-attacker></div>
+<div class="demo-buttons">
+<button type="button" data-do="steal">Steal the cookie</button>
+<button type="button" data-do="attack">Open Alice's photos</button>
+</div>
+</div>
+</div>
+<div class="demo-log-head"><span class="demo-label">What just happened</span><button type="button" data-do="reset">Start over</button></div>
+<div class="demo-log" data-log role="log" aria-label="What just happened" tabindex="0"></div>
+</div>
+</div>
+<script defer src="{{ get_url(path='demos/session.js', cachebust=true) }}"></script>
