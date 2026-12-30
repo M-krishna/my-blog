@@ -1,0 +1,37 @@
+<link rel="stylesheet" href="{{ get_url(path='demos/demo.css', cachebust=true) }}">
+<div class="demo" id="phishing-demo" role="group" aria-label="Fake website demo">
+<noscript>This demo needs JavaScript.</noscript>
+<div data-body hidden>
+<p class="demo-note">Alice, the bank and your fake website are all pretend, and nothing leaves this page. The codes and signatures are real.</p>
+<fieldset class="demo-modes">
+<legend>How does Alice log in?</legend>
+<label><input type="radio" name="phish-mode" value="password" checked> Password</label>
+<label><input type="radio" name="phish-mode" value="code"> Password + app code</label>
+<label><input type="radio" name="phish-mode" value="passkey"> Passkey</label>
+</fieldset>
+<div class="demo-panels">
+<div class="demo-panel" role="group" aria-label="Alice">
+<div class="demo-label">Alice</div>
+<div class="demo-value" data-alice></div>
+<div class="demo-buttons">
+<button type="button" data-do="real">Log in at the real bank</button>
+<button type="button" data-do="fake">Log in at your fake bank</button>
+</div>
+</div>
+<div class="demo-panel" role="group" aria-label="You, running bamk.example">
+<div class="demo-label">You (bamk.example)</div>
+<div class="demo-value" data-you></div>
+<div class="demo-buttons">
+<button type="button" data-do="later">Try again an hour later</button>
+</div>
+</div>
+<div class="demo-panel" role="group" aria-label="The real bank.example">
+<div class="demo-label">Real bank.example</div>
+<div class="demo-value" data-bank></div>
+</div>
+</div>
+<div class="demo-log-head"><span class="demo-label">What just happened</span><button type="button" data-do="reset">Start over</button></div>
+<div class="demo-log" data-log role="log" aria-label="What just happened" tabindex="0"></div>
+</div>
+</div>
+<script defer src="{{ get_url(path='demos/phishing.js', cachebust=true) }}"></script>
